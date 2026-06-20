@@ -17,7 +17,10 @@ in
     ./modules/zen-browser.nix
     ./modules/theme.nix
     ./modules/java.nix
+    ./modules/sway
   ];
+
+  myModules.sway.enable = true;
 
   home.username = username;
   home.homeDirectory = homeDirectory;

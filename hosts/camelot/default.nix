@@ -74,6 +74,11 @@
 
     xserver.enable = true;
 
+    # SwayWM on Wayland (uncomment below and comment out plasma6/sddm to use sway)
+    # desktopManager.plasma6.enable = false;
+    # displayManager.sddm.enable = true;
+    # displayManager.sddm.wayland.enable = true;
+
     # KDE Plasma 6 on Wayland
     desktopManager.plasma6.enable = true;
     displayManager.sddm.enable = true;
@@ -141,8 +146,18 @@
     kdePackages.sddm-kcm
     wayland-utils
     wl-clipboard
+    # SwayWM helpers
+    brightnessctl
+    swaylock
+    swayidle
   ];
   nixpkgs.config.allowUnfree = true;
+
+  # SwayWM (uncomment to replace KDE Plasma 6)
+  # programs.sway = {
+  #   enable = true;
+  #   wrapperFeatures.gtk = true;
+  # };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

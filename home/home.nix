@@ -17,10 +17,7 @@ in
     ./modules/zen-browser.nix
     ./modules/theme.nix
     ./modules/java.nix
-    ./modules/sway
   ];
-
-  myModules.sway.enable = true;
 
   home.username = username;
   home.homeDirectory = homeDirectory;
@@ -38,6 +35,7 @@ in
     htop
     lazygit
     home-manager
+    flameshot
     just
     vesktop
     neovim
@@ -46,6 +44,7 @@ in
     nil
     zed-editor
     starship
+    quickshell
   ];
 
   services = {

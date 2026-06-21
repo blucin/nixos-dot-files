@@ -17,10 +17,7 @@ in
     ./modules/zen-browser.nix
     ./modules/theme.nix
     ./modules/java.nix
-    ./modules/noctalia.nix
   ];
-
-  myModules.noctalia.enable = true;
 
   home.username = username;
   home.homeDirectory = homeDirectory;
@@ -48,6 +45,8 @@ in
     zed-editor
     starship
     quickshell
+  ] ++ [
+    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   services = {

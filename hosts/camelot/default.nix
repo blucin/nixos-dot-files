@@ -93,6 +93,7 @@
     tailscale.enable = true;
     upower.enable = true;
     power-profiles-daemon.enable = true;
+  };
 
   # Users
   users.users = {
@@ -159,18 +160,22 @@
   };
 
   # Nix
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    auto-optimise-store = true;
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+  };
+  nix.trustedUsers = [ "blucin" ];
   nix.gc = {
     automatic = true;
     dates = "weekly";
     persistent = true;
     options = "--delete-older-than 1w";
   };
-  nix.settings.auto-optimise-store = true;
 
   system.stateVersion = "25.05";
 }

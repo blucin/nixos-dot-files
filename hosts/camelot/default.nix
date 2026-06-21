@@ -91,7 +91,8 @@
     };
     openssh.enable = true;
     tailscale.enable = true;
-  };
+    upower.enable = true;
+    power-profiles-daemon.enable = true;
 
   # Users
   users.users = {

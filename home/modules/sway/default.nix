@@ -15,8 +15,7 @@ in
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [
-      # Sway and core
-      sway
+      # Sway and core (system-level programs.sway provides sway/swaylock/swayidle/swaybg)
       swaylock
       swayidle
       swaybg
@@ -74,11 +73,59 @@ in
       # Power menu icons
       icomoon-feather
       font-awesome
+
+      # GTK utilities
+      glib
+
+      # GTK theming
+      dconf
+      gnome-themes-extra
+
+      # Icon theme
+      fluent-icon-theme
     ];
+
+    gtk = {
+      enable = true;
+      theme = {
+        name = "Adwaita-dark";
+        package = pkgs.gnome-themes-extra;
+      };
+      gtk4.theme = {
+        name = "Adwaita-dark";
+        package = pkgs.gnome-themes-extra;
+      };
+      iconTheme = {
+        name = "Fluent-dark";
+        package = pkgs.fluent-icon-theme;
+      };
+      cursorTheme = {
+        name = "Adwaita";
+        package = pkgs.gnome-themes-extra;
+      };
+      gtk3.extraConfig = {
+        gtk-application-prefer-dark-theme = 1;
+      };
+      gtk4.extraConfig = {
+        gtk-application-prefer-dark-theme = 1;
+      };
+    };
+
+    qt = {
+      enable = true;
+      platformTheme.name = "gtk3";
+    };
+
+    dconf.settings = {
+      "org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        gtk-theme = "Adwaita-dark";
+      };
+    };
 
     home.file.".config/sway/config".source = ./config;
 
-    home.file.".config/waybar/config" = {
+    home.file.".config/waybar/config.jsonc" = {
       source = ./waybar/config.jsonc;
       onChange = ''${pkgs.procps}/bin/pkill -USR2 waybar || true'';
     };
@@ -96,20 +143,13 @@ in
     };
     home.file.".config/rofi/prompt/config.rasi".source = ./rofi/prompt/config.rasi;
 
-    # GTK dark theme
-    dconf.settings = {
-      "org/gnome/desktop/interface" = {
-        gtk-theme = "Adwaita-dark";
-        color-scheme = "prefer-dark";
-      };
-    };
-
     xdg.portal = {
       enable = true;
-      wlr.enable = true;
       extraPortals = with pkgs; [
+        xdg-desktop-portal-wlr
         xdg-desktop-portal-gtk
       ];
+      config.common.default = "*";
     };
   };
 }

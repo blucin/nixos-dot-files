@@ -20,7 +20,7 @@ font pango:JetBrainsMono Nerd Font Mono Medium 11
 # General
 # -----------------------------------------------------------------------
 floating_modifier $mod
-tiling_drag modifier titlebar
+tiling_drag modifier
 title_align center
 default_border pixel 3
 for_window [tiling] border pixel 3
@@ -73,8 +73,8 @@ exec dunst
 exec thunar --daemon
 exec nm-applet --indicator
 exec copyq
-exec gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
-exec gsettings set org.gnome.desktop.interface color-scheme prefer-dark
+exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
+exec_always gsettings set org.gnome.desktop.interface color-scheme prefer-dark
 
 # -----------------------------------------------------------------------
 # Screenshots (grim + slurp)
@@ -209,7 +209,7 @@ mode "resize" {
 gaps inner 5
 gaps outer 2
 bindsym $mod+Shift+g gaps inner current set 0; gaps outer current set 0
-bindsym $mod+g gaps inner current set 5; gaps outer current set 2
+bindsym $mod+Ctrl+g gaps inner current set 5; gaps outer current set 2
 
 # -----------------------------------------------------------------------
 # Autotiling

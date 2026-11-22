@@ -4,10 +4,6 @@ let
   homeDirectory = "/home/blucin";
 in
 {
-  nixpkgs.config = {
-    allowUnfree = true;
-  };
-
   imports = [
     ./modules/fish
     ./modules/alacritty
@@ -37,7 +33,6 @@ in
       git
       htop
       lazygit
-      home-manager
       grimblast
       swappy
       wl-clipboard
@@ -63,6 +58,5 @@ in
     options = "--delete-older-than 1w";
   };
 
-  systemd.user.startServices = "sd-switch";
   home.stateVersion = "25.05";
 }

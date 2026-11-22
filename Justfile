@@ -1,36 +1,49 @@
-list:
-    just -l
+# NixOS dotfiles — system maintenance recipes
+# Use `just <recipe>` to run a command; override host with `just rebuild host=thinkpad`
 
+default:
+  @just --list
+
+# Host to operate on (default: camelot)
+host := "camelot"
+
+# Build and switch to new generation
+rebuild:
+  sudo nixos-rebuild switch --flake .#{{host}}
+
+# Dry-run rebuild (fail on errors, no changes)
+test:
+  sudo nixos-rebuild dry-run --flake .#{{host}}
+
+# Deploy to a remote host over SSH
+deploy:
+  nix run nixpkgs#nixos-rebuild -- switch --flake .#{{host}} --target-host root@{{host}}
+
+# Update flake.lock (all inputs)
 update:
-    nix flake update
+  nix flake update
 
-upgrade-hm:
-    home-manager switch --flake ~/nixos-config#blucin@camelot
+# Garbage collect unreachable store paths (user-safe, no sudo)
+gc:
+  nix store gc
 
-upgrade-sys:
-    sudo nixos-rebuild switch --flake ~/nixos-config#camelot
+# Full cleanup: delete old generations + gc + deduplicate store
+clean:
+  sudo nix-collect-garbage -d
+  sudo nix store optimise
 
-list-sys:
-    sudo nix-env --list-generations --profile /nix/var/nix/profiles/system
+# List system generations
+generations:
+  sudo nixos-rebuild list-generations
 
-clean-sys:
-    sudo nix profile wipe-history --profile /nix/var/nix/profiles/system  --older-than 7d
+# Delete generations older than N days (default: 7)
+clean-old gens="7":
+  sudo nix-collect-garbage --delete-older-than {{gens}}d
 
-default := 'nil'
+# Show nix store disk usage per path
+store-size:
+  nix store du
 
-clean-hm IDS=default:
-    @if test "{{ IDS }}" = "nil" -o -z "{{ IDS }}"; then \
-        echo "No generation IDs provided."; \
-        echo "Usage: just-hm IDS=\"<id1> <id2> ...\""; \
-        echo "Listing all home-manager generations:"; \
-        home-manager generations; \
-    else \
-        home-manager remove-generations {{ IDS }}; \
-    fi
-
-gc-sys:
-    sudo nix-collect-garbage --delete-old
-
-gc-hm:
-    nix-collect-garbage --delete-old
-
+# Deduplicate nix store
+optimise:
+  sudo nix store optimise

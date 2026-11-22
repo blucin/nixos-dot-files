@@ -17,39 +17,34 @@
     };
   };
 
-  outputs =
-    {
-      self,
-      nixpkgs,
-      home-manager,
-      ...
-    }@inputs:
+  outputs = { nixpkgs, home-manager, ... }@inputs:
     let
       system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
+
+      # Build a host from hosts/<name>/ plus shared modules and Home Manager
+      # (wired in as a NixOS module, so `nixos-rebuild switch` manages home too).
+      mkHost = name: extraModules:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./modules/options.nix
+            ./modules/common.nix
+            ./modules/desktop.nix
+            ./hosts/${name}
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.users.blucin = ./home/home.nix;
+            }
+          ] ++ extraModules;
+        };
     in
     {
       nixosConfigurations = {
-        sandcastle = nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules = [
-            ./hosts/sandcastle/default.nix
-          ];
-        };
-        camelot = nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules = [
-            ./hosts/camelot/default.nix
-          ];
-        };
-      };
-
-      homeConfigurations."blucin@camelot" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        extraSpecialArgs = { inherit inputs; };
-        modules = [
-          ./home/home.nix
-        ];
+        camelot = mkHost "camelot" [ ];
       };
     };
 }

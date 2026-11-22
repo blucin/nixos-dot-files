@@ -1,41 +1,41 @@
-{ config, lib, pkgs, ... }:
-let
-  cfg = config.myModules.noctalia;
-in
+{ config, lib, pkgs, inputs, ... }:
 {
-  options.myModules.noctalia.enable = lib.mkEnableOption "Noctalia shell";
+  imports = [ inputs.noctalia.homeModules.default ];
 
-  config = lib.mkIf cfg.enable {
-    programs.noctalia-shell = {
+  config = {
+    programs.noctalia = {
       enable = true;
+
       settings = {
-        bar = {
+        bar.default = {
           position = "right";
-          density = "compact";
-          showCapsule = false;
-          widgets = {
-            left = [
-              { id = "ControlCenter"; useDistroLogo = true; }
-              { id = "Network"; }
-              { id = "Bluetooth"; }
-            ];
-            center = [
-              { id = "Workspace"; hideUnoccupied = false; labelMode = "none"; }
-            ];
-            right = [
-              { id = "Battery"; alwaysShowPercentage = false; warningThreshold = 30; }
-              { id = "Clock"; formatHorizontal = "HH:mm"; formatVertical = "HH mm"; useMonospacedFont = true; usePrimaryColor = true; }
-            ];
-          };
+          capsule = false;
+          start = [ "control-center" "network" "bluetooth" ];
+          center = [ "workspaces" ];
+          end = [ "battery" "clock" ];
         };
-        colorSchemes.predefinedScheme = "Monochrome";
-        general = {
-          avatarImage = "${config.home.homeDirectory}/.face";
-          radiusRatio = 0.2;
+
+        widget.workspaces = {
+          hide_unoccupied = false;
+          label_mode = "none";
         };
-        location = {
-          monthBeforeDay = true;
-          name = "Kolkata, India";
+
+        widget.battery = {
+          show_percentage_always = false;
+          warning_threshold = 30;
+        };
+
+        widget.clock = {
+          format_horizontal = "HH:mm";
+          format_vertical = "HH mm";
+          use_monospaced_font = true;
+          use_primary_color = true;
+        };
+
+        theme = {
+          mode = "dark";
+          source = "builtin";
+          builtin = "Catppuccin";
         };
       };
     };

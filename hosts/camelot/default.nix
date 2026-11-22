@@ -38,6 +38,23 @@
       21027
     ];
   };
+  networking.extraHosts = ''
+    192.168.29.184 homepage.home.local
+    192.168.29.184 jellyfin.home.local
+    192.168.29.184 qbt.home.local
+    192.168.29.184 sonarr.home.local
+    192.168.29.184 radarr.home.local
+    192.168.29.184 prowlarr.home.local
+    192.168.29.184 bazarr.home.local
+    192.168.29.184 request.home.local
+    192.168.29.184 adguard.home.local
+    192.168.29.184 files.home.local
+    192.168.29.184 search.home.local
+    192.168.29.184 git.home.local
+    192.168.29.184 grafana.home.local
+    192.168.29.184 power.home.local
+    192.168.29.184 vikunja.home.local
+  '';
 
   # Timezone
   time.timeZone = "Asia/Kolkata";
@@ -126,7 +143,8 @@
     vim
     git
     gvfs
-    jmtpfs
+    gcc
+    gnumake
     wget
     syncthing
     mpv
@@ -135,7 +153,10 @@
     easyeffects
     libnotify
     fish
+    fzf
+    fd
     ddcutil
+    ripgrep
     # KDE applications
     kdePackages.dolphin
     kdePackages.gwenview
@@ -158,6 +179,7 @@
     enable = true;
     xwayland.enable = true;
   };
+  programs.nix-ld.enable = true;
 
   # Nix
   nix.settings = {

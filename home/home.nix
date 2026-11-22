@@ -17,37 +17,39 @@ in
     ./modules/zen-browser.nix
     ./modules/theme.nix
     ./modules/java.nix
+    ./modules/noctalia.nix
   ];
 
   home.username = username;
   home.homeDirectory = homeDirectory;
 
-  home.packages = with pkgs; [
-    alacritty
-    bat
-    btop
-    easyeffects
-    obsidian
-    opencode
-    vscode-fhs
-    anki-bin
-    git
-    htop
-    lazygit
-    home-manager
-    flameshot
-    just
-    vesktop
-    neovim
-    ncdu
-    nitch
-    nil
-    zed-editor
-    starship
-    quickshell
-  ] ++ [
-    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
+  home.packages =
+    with pkgs;
+    [
+      alacritty
+      bat
+      btop
+      easyeffects
+      obsidian
+      obs-studio
+      opencode
+      vscode-fhs
+      git
+      htop
+      lazygit
+      home-manager
+      grimblast
+      swappy
+      wl-clipboard
+      just
+      vesktop
+      neovim
+      ncdu
+      nitch
+      nil
+      zed-editor
+      starship
+    ];
 
   services = {
     syncthing = {

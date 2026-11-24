@@ -45,6 +45,7 @@
     {
       nixosConfigurations = {
         camelot = mkHost "camelot" [ ];
+        turing = mkHost "turing" [ ];
       };
     };
 }

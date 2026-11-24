@@ -25,9 +25,13 @@
     allowedTCPPorts = [
       1024  # Ephemeral ports for various applications
       25565 # Minecraft LAN
+      49374 # OpenCode mobile/browser pairing server
     ];
     allowedUDPPorts = [
       21027
+    ];
+    interfaces.enp34s0.allowedTCPPorts = [
+      22 # SSH (for cross-machine git/rsync)
     ];
   };
   networking.extraHosts = ''

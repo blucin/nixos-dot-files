@@ -31,6 +31,7 @@ in
       opencode
       vscode-fhs
       git
+      helium
       htop
       lazygit
       grimblast

@@ -34,8 +34,7 @@ in
       helium
       htop
       lazygit
-      grimblast
-      swappy
+      hyprpolkitagent
       wl-clipboard
       just
       vesktop

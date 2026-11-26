@@ -26,6 +26,9 @@
       xwayland.enable = true;
     };
 
+    # Needed by Home Manager's GTK/dconf settings.
+    programs.dconf.enable = true;
+
     # KDE exclusions (remove bloat from default Plasma install)
     environment.plasma6.excludePackages = with pkgs; [
       kdePackages.elisa

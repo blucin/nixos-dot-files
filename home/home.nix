@@ -1,7 +1,8 @@
-{ pkgs, inputs, ... }:
+{ config, pkgs, inputs, ... }:
 let
   username = "blucin";
   homeDirectory = "/home/blucin";
+  repo = "${config.home.homeDirectory}/Turing";
 in
 {
   imports = [
@@ -18,6 +19,24 @@ in
 
   home.username = username;
   home.homeDirectory = homeDirectory;
+
+  home.sessionVariables = {
+    FREETYPE_PROPERTIES = "cff:no-stem-darkening=0 autofitter:no-stem-darkening=0";
+    ZED_FONTS_GAMMA = "1.8";
+    ZED_FONTS_GRAYSCALE_ENHANCED_CONTRAST = "1.2";
+  };
+
+  # Live config: edit these files directly, no rebuild needed.
+  xdg.configFile = {
+    "hypr".source =
+      config.lib.file.mkOutOfStoreSymlink "${repo}/home/modules/hypr";
+
+    "zed/settings.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${repo}/home/modules/zed/settings.json";
+
+    "zed/keymap.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${repo}/home/modules/zed/keymap.json";
+  };
 
   home.packages =
     with pkgs;

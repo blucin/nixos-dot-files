@@ -14,6 +14,7 @@
   boot.loader.grub.useOSProber = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_zen;
+  boot.kernelModules = [ "thinkpad_acpi" ];
 
   # Hibernation (resume from swap)
   boot.resumeDevice = "/dev/disk/by-label/NIXSWAP";
@@ -52,10 +53,29 @@
   '';
 
   # Laptop / power optimizations
-  services.thermald.enable = true;        # Intel thermal management
+  # thermald exits on ThinkPads with firmware/EC thermal management, so it is
+  # intentionally not enabled. Fan curves are handled by the firmware.
   services.fstrim.enable = true;          # Periodic NVMe TRIM
   services.fwupd.enable = true;           # Firmware updates
-  powerManagement.cpuFreqGovernor = "powersave";  # Prefer battery over raw perf
+  # PPD owns the power profile; do not pin a separate CPU governor.
+
+  # Let the Noctalia battery plugin write the charge threshold without root.
+  services.udev.extraRules = ''
+    ACTION=="add|change", SUBSYSTEM=="power_supply", KERNEL=="BAT0", RUN+="${pkgs.coreutils}/bin/chgrp battery_ctl /sys%p/charge_control_end_threshold /sys%p/charge_control_start_threshold"
+    ACTION=="add|change", SUBSYSTEM=="power_supply", KERNEL=="BAT0", RUN+="${pkgs.coreutils}/bin/chmod 0664 /sys%p/charge_control_end_threshold /sys%p/charge_control_start_threshold"
+  '';
+
+  # Lid behavior is explicit; it matches the previous effective behavior.
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "suspend";
+    HandleLidSwitchDocked = "ignore";
+    IdleAction = "ignore";
+  };
+
+  # Optional deeper sleep: test `systemctl hibernate` first, then uncomment.
+  # services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+  # systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
 
   # Intel GPU
   services.xserver.videoDrivers = [ "modesetting" ];

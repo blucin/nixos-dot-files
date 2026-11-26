@@ -1,4 +1,7 @@
 { config, lib, pkgs, inputs, ... }:
+let
+  fonts = import ../../modules/fonts.nix;
+in
 {
   imports = [ inputs.noctalia.homeModules.default ];
 
@@ -7,6 +10,40 @@
       enable = true;
 
       settings = {
+        shell = {
+          power_profile = true;
+          font_family = fonts.ui;
+        };
+
+        lockscreen = {
+          enabled = true;
+          lock_before_suspend = true;
+        };
+
+        idle = {
+          behavior_order = [ "lock" "screen-off" "suspend" ];
+          pre_action_fade_seconds = 2.0;
+
+          behavior = {
+            lock = {
+              timeout = 600;
+              action = "lock";
+              enabled = true;
+            };
+            "screen-off" = {
+              timeout = 660;
+              action = "screen_off";
+              enabled = true;
+            };
+            suspend = {
+              timeout = 1200;
+              action = "lock_and_suspend";
+              enabled = true;
+              lock_before_suspend = true;
+            };
+          };
+        };
+
         bar.default = {
           position = "right";
           capsule = false;

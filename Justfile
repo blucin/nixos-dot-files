@@ -5,7 +5,7 @@ default:
   @just --list
 
 # Host to operate on (default: camelot)
-host := "camelot"
+host := "turing"
 
 # Build and switch to new generation
 rebuild:
